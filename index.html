@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEV BHAKT 3D TEMPLE 🚩</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        html{scroll-behavior:smooth}
+
+        body{
+            background:#08050a;
+            color:white;
+            font-family:Arial,sans-serif;
+            overflow-x:hidden;
+        }
+
+        header{
+            position:sticky;
+            top:0;
+            z-index:10;
+            background:#120a0b;
+            border-bottom:2px solid gold;
+            padding:16px;
+            text-align:center;
+            box-shadow:0 0 20px #ff9900;
+        }
+
+        header h2{
+            color:#ffcc4b;
+            letter-spacing:3px;
+        }
+
+        .hero{
+            min-height:100vh;
+            text-align:center;
+            padding:35px 12px;
+            background:
+                    radial-gradient(ellipse at center,#71300c 0%,#260c10 48%,#08050a 85%);
+            overflow:hidden;
+        }
+
+        .om{
+            font-size:60px;
+            color:gold;
+            text-shadow:0 0 30px orange;
+            animation:glow 2s infinite alternate;
+        }
+
+        h1{
+            font-size:clamp(35px,9vw,55px);
+            color:#ffce55;
+            text-shadow:0 0 20px orange;
+            margin:12px;
+        }
+
+        .subtitle{
+            color:#ffe0aa;
+            font-size:18px;
+        }
+
+        /* 3D TEMPLE SCENE */
+
+        .scene{
+            width:100%;
+            height:390px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            perspective:1000px;
+            perspective-origin:50% 45%;
+            margin:10px auto;
+        }
+
+        .temple{
+            width:180px;
+            height:200px;
+            position:relative;
+            transform-style:preserve-3d;
+            animation:rotate 14s linear infinite;
+        }
+
+        /* BASE */
+
+        .base{
+            position:absolute;
+            width:220px;
+            height:220px;
+            left:-20px;
+            top:120px;
+            transform-style:preserve-3d;
+        }
+
+        .base-face{
+            position:absolute;
+            width:220px;
+            height:220px;
+            background:linear-gradient(135deg,#ffd56a,#9a4100,#ffd56a);
+            border:3px solid #ffe69a;
+        }
+
+        .base-front{
+            height:45px;
+            top:175px;
+            transform:rotateX(-90deg);
+            transform-origin:bottom;
+        }
+
+        .base-top{
+            height:45px;
+            top:0;
+            transform:translateZ(0);
+        }
+
+        /* MAIN BUILDING */
+
+        .building{
+            position:absolute;
+            left:0;
+            top:100px;
+            width:180px;
+            height:110px;
+            transform-style:preserve-3d;
+        }
+
+        .face{
+            position:absolute;
+            width:180px;
+            height:110px;
+            border:3px solid #ffe29a;
+            background:linear-gradient(135deg,#ffce59,#a34400,#ffdc76);
+            box-shadow:inset 0 0 20px #703000;
+        }
+
+        .front{transform:translateZ(90px)}
+        .back{transform:rotateY(180deg) translateZ(90px)}
+        .right{transform:rotateY(90deg) translateZ(90px)}
+        .left{transform:rotateY(-90deg) translateZ(90px)}
+
+        .door{
+            position:absolute;
+            bottom:0;
+            left:65px;
+            width:45px;
+            height:80px;
+            background:linear-gradient(#3b1000,#130600);
+            border:4px solid #ffe49a;
+            border-radius:25px 25px 0 0;
+            box-shadow:0 0 18px gold;
+        }
+
+        .pillar{
+            position:absolute;
+            bottom:0;
+            width:15px;
+            height:105px;
+            background:linear-gradient(90deg,#8d3900,#fff0a3,#a34600);
+            border:2px solid #ffdc72;
+        }
+
+        .pillar.one{left:10px}
+        .pillar.two{right:10px}
+
+        /* SHIKHAR */
+
+        .shikhar{
+            position:absolute;
+            left:35px;
+            top:0;
+            width:110px;
+            height:115px;
+            transform-style:preserve-3d;
+        }
+
+        .shikhar-side{
+            position:absolute;
+            inset:0;
+            background:linear-gradient(130deg,#ffe48c,#ff9700,#a43800);
+            clip-path:polygon(50% 0%,100% 100%,0 100%);
+            border:2px solid gold;
+        }
+
+        .shikhar-side:nth-child(1){transform:translateZ(55px)}
+        .shikhar-side:nth-child(2){transform:rotateY(90deg) translateZ(55px)}
+        .shikhar-side:nth-child(3){transform:rotateY(180deg) translateZ(55px)}
+        .shikhar-side:nth-child(4){transform:rotateY(270deg) translateZ(55px)}
+
+        .top-pole{
+            position:absolute;
+            top:-35px;
+            left:88px;
+            width:5px;
+            height:40px;
+            background:gold;
+            transform:translateZ(2px);
+        }
+
+        .flag{
+            position:absolute;
+            top:-39px;
+            left:91px;
+            font-size:28px;
+            animation:wave 1s infinite alternate;
+            transform:translateZ(5px);
+        }
+
+        /* ROOF */
+
+        .roof{
+            position:absolute;
+            left:-12px;
+            top:90px;
+            width:204px;
+            height:18px;
+            background:linear-gradient(#ffe7a1,#a34800);
+            border:2px solid gold;
+            transform:translateZ(95px);
+            box-shadow:0 0 18px orange;
+        }
+
+        /* DECORATION */
+
+        .light{
+            position:absolute;
+            width:9px;
+            height:9px;
+            border-radius:50%;
+            background:#fff7b5;
+            box-shadow:0 0 18px 5px gold;
+        }
+
+        .l1{top:115px;left:-12px}
+        .l2{top:115px;right:-12px}
+        .l3{top:205px;left:50%}
+
+        /* TEXT */
+
+        .mantra{
+            color:#ffdb8b;
+            font-size:20px;
+            line-height:2;
+            margin:10px;
+        }
+
+        .follow{
+            display:inline-block;
+            padding:17px 25px;
+            border-radius:50px;
+            margin:25px 0;
+            background:linear-gradient(45deg,#ff006a,#ff9500,#ff006a);
+            background-size:200%;
+            box-shadow:0 0 20px #ff0088,0 0 35px orange;
+            color:white;
+            font-weight:bold;
+            font-size:18px;
+            text-decoration:none;
+            animation:pulse 1.5s infinite,shine 3s linear infinite;
+        }
+
+        .follow:hover{
+            filter:brightness(1.3);
+        }
+
+        .section{
+            text-align:center;
+            padding:45px 15px;
+        }
+
+        .section h2{
+            color:#ffcf55;
+            margin-bottom:25px;
+            font-size:26px;
+        }
+
+        .card{
+            max-width:420px;
+            margin:auto;
+            padding:25px;
+            border:1px solid gold;
+            border-radius:20px;
+            background:linear-gradient(140deg,#30150e,#100a14);
+            box-shadow:0 0 20px #ff9c0022;
+        }
+
+        .profile-icon{
+            font-size:65px;
+            margin-bottom:15px;
+        }
+
+        .username{
+            font-size:23px;
+            font-weight:bold;
+        }
+
+        .bio{
+            color:#ffe0b3;
+            line-height:2;
+            margin:15px;
+        }
+
+        .btn{
+            display:inline-block;
+            padding:13px 22px;
+            margin:8px;
+            background:linear-gradient(45deg,#ff7700,#ffca38);
+            color:#210d00;
+            font-weight:bold;
+            border:0;
+            border-radius:30px;
+            text-decoration:none;
+            cursor:pointer;
+        }
+
+        .gallery{
+            display:grid;
+            grid-template-columns:repeat(2,1fr);
+            gap:12px;
+            max-width:500px;
+            margin:auto;
+        }
+
+        .gallery div{
+            background:#28130d;
+            border:1px solid gold;
+            border-radius:15px;
+            padding:25px 5px;
+            font-size:45px;
+        }
+
+        .gallery p{
+            font-size:14px;
+            color:#ffdc84;
+            margin-top:10px;
+        }
+
+        footer{
+            text-align:center;
+            padding:30px;
+            border-top:2px solid gold;
+            background:#14090a;
+            color:#ffd15c;
+            line-height:2;
+        }
+
+        @keyframes rotate{
+            from{transform:rotateY(0deg)}
+            to{transform:rotateY(360deg)}
+        }
+
+        @keyframes glow{
+            from{filter:drop-shadow(0 0 5px orange)}
+            to{filter:drop-shadow(0 0 30px gold)}
+        }
+
+        @keyframes wave{
+            from{transform:skewY(5deg)}
+            to{transform:skewY(-15deg)}
+        }
+
+        @keyframes pulse{
+            0%,100%{transform:scale(1)}
+            50%{transform:scale(1.07)}
+        }
+
+        @keyframes shine{
+            to{background-position:200%}
+        }
+
+        @media(prefers-reduced-motion:reduce){
+            .temple,.om,.flag,.follow{animation:none}
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>ॐ DEV BHAKT 🚩</h2>
+</header>
+
+<section class="hero">
+
+    <div class="om">🕉️</div>
+
+    <h1>DEV BHAKT</h1>
+
+    <p class="subtitle">भक्ति ही मेरी पहचान ❤️</p>
+
+    <!-- 3D TEMPLE -->
+
+    <div class="scene">
+
+        <div class="temple">
+
+            <div class="base">
+                <div class="base-face base-top"></div>
+                <div class="base-face base-front"></div>
+            </div>
+
+            <div class="building">
+
+                <div class="face front">
+                    <div class="door"></div>
+                    <div class="pillar one"></div>
+                    <div class="pillar two"></div>
+                </div>
+
+                <div class="face back"></div>
+                <div class="face right"></div>
+                <div class="face left"></div>
+
+            </div>
+
+            <div class="shikhar">
+                <div class="shikhar-side"></div>
+                <div class="shikhar-side"></div>
+                <div class="shikhar-side"></div>
+                <div class="shikhar-side"></div>
+            </div>
+
+            <div class="roof"></div>
+
+            <div class="top-pole"></div>
+            <div class="flag">🚩</div>
+
+            <div class="light l1"></div>
+            <div class="light l2"></div>
+            <div class="light l3"></div>
+
+        </div>
+    </div>
+
+    <div class="mantra">
+        🚩 जय श्री राम 🚩<br>
+        🔱 हर हर महादेव 🔱<br>
+        🌺 राधे राधे 🌺
+    </div>
+
+    <a class="follow"
+       href="https://www.instagram.com/dev_bhakt_999/"
+       target="_blank"
+       rel="noopener noreferrer">
+        📸 FOLLOW ON INSTAGRAM
+    </a>
+
+</section>
+
+<section class="section">
+
+    <h2>🙏 ABOUT DEV BHAKT</h2>
+
+    <div class="card">
+        <div class="profile-icon">🚩</div>
+
+        <div class="username">@dev_bhakt_999</div>
+
+        <div class="bio">
+            👑 DEV BHAKT<br>
+            ❤️ Bhakti | Motivation<br>
+            🚩 जय श्री राम<br>
+            🔱 हर हर महादेव
+        </div>
+
+        <a class="btn"
+           href="https://www.instagram.com/dev_bhakt_999/"
+           target="_blank">
+            FOLLOW ❤️
+        </a>
+
+        <button class="btn" onclick="sharePage()">
+            SHARE WEBSITE ↗
+        </button>
+    </div>
+
+</section>
+
+<section class="section">
+
+    <h2>🌺 BHAKTI GALLERY 🌺</h2>
+
+    <div class="gallery">
+        <div>🏹<p>श्री राम</p></div>
+        <div>🔱<p>महादेव</p></div>
+        <div>🛕<p>मंदिर दर्शन</p></div>
+        <div>🌺<p>राधे राधे</p></div>
+        <div>🙏<p>भक्ति</p></div>
+        <div>🚩<p>सनातन धर्म</p></div>
+    </div>
+
+</section>
+
+<section class="section">
+    <h2>❤️ हमारा संदेश</h2>
+    <p style="line-height:2;color:#ffe1b0">
+        भक्ति में शक्ति है।<br>
+        प्रेम में भगवान हैं।<br>
+        सेवा ही सच्चा धर्म है।<br>
+        🚩 जय श्री राम 🚩
+    </p>
+</section>
+
+<footer>
+    <h2>ॐ DEV BHAKT 🚩</h2>
+    जय श्री राम | हर हर महादेव
+    <br>
+    © 2026 DEV BHAKT
+</footer>
+
+<script>
+    async function sharePage(){
+
+        const data={
+            title:"DEV BHAKT 🚩",
+            text:"भक्ति ही मेरी पहचान। जय श्री राम!",
+            url:location.href
+        };
+
+        try{
+            if(navigator.share){
+                await navigator.share(data);
+            }else{
+                await navigator.clipboard.writeText(location.href);
+                alert("Link copied!");
+            }
+        }catch(error){
+            console.log("Share cancelled");
+        }
+
+    }
+</script>
+
+</body>
+</html>
